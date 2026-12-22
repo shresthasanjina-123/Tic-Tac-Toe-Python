@@ -1,7 +1,7 @@
 import tkinter # tk-interface (graphical user interface library)
 
 def set_tile(row, column): # defining function
-    global curr_player # if we change value of variable in function we need to declare them as global
+    global curr_player 
     
     if (game_over):
         return
@@ -36,6 +36,7 @@ def check_winner():
             
             game_over = True
             return
+                
     #vertically, check 3 columns
     for column in range(3):
         if (board[0][column]["text"] == board[1][column]["text"] == board[2][column]["text"]
@@ -95,7 +96,7 @@ color_blue = "#0F3040"       # Light blue for O
 color_pink = "#D27897"       # Light pink for X
 color_purple = "#9556B3"     # Winner announcement
 color_light_pink = '#FCE4EC' # Winning tile background
-color_white = '#FFFDFD'      # White background
+color_white = '#FFFDFD'      
 color_cream = "#F1ECE2"
 
 turns = 0
@@ -106,7 +107,7 @@ window = tkinter.Tk() # creates game window
 window.title("'✨✨✨Sanjina's Tic Tac Toe✨✨✨'")
 window.resizable(False, False) # this ensures user cannot change window size using mouse
 
-frame = tkinter.Frame(window, background=color_blue, padx=3, pady=3) # means placing frame inside window
+frame = tkinter.Frame(window, background=color_blue, padx=3, pady=3) 
 label = tkinter.Label(frame, text = curr_player+"'s turn🎀🎀🎀", font = ("Consolas", 20), background = color_white, foreground = color_blue)
 
 label.grid(row = 0, column = 0, columnspan=3, sticky="we") # structures the label component and place it in our frame, columnspan and sticky helps expand label from west to east
@@ -115,8 +116,8 @@ for row in range(3):
     for column in range(3):
         board[row][column] = tkinter.Button(frame, text="", font=("Consolas", 50, "bold"),
                                             background=color_white, foreground=color_pink, width=4, height=1, # width and height not in pixels but in screen unit
-                                            command=lambda row=row, column=column: set_tile(row, column)) # to ensure action happens when bottton is clicked so created function
-        board[row][column].grid(row=row+1, column=column) # row+1 because index start at 0 but in row 0 we have label so shifting everything down
+                                            command=lambda row=row, column=column: set_tile(row, column)) 
+        board[row][column].grid(row=row+1, column=column) # row + 1 because index start at 0 but in row 0 we have label so shifting everything down
         
 button = tkinter.Button(frame, text="🔄Restart Game", font=("Consolas", 20), background=color_white,
                         foreground=color_blue, command=new_game)
